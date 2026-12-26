@@ -1,0 +1,9 @@
+{
+  "appId": "com.cyberimperial.cyberapk",
+  "appName": "Cyber APK",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
+

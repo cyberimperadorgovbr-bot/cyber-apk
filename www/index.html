@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cyber APK</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- LOGIN -->
+  <section id="login-view" class="view active">
+    <div class="card auth-card">
+      <div class="logo-wrap">
+        <img src="assets/anime.jpg" alt="Cyber APK Logo" class="logo-img" onerror="this.style.display='none'" />
+        <div class="pulse-ring"></div>
+      </div>
+      <h1>CYBER APK</h1>
+      <p class="subtitle">Cofre AES-GCM • E2EE Payload • Android Vault</p>
+
+      <form id="login-form">
+        <label for="user-input">Identificador</label>
+        <input id="user-input" type="text" autocomplete="username" value="Imperador2007" required />
+
+        <label for="pass-input">Chave Mestra</label>
+        <input id="pass-input" type="password" autocomplete="current-password" placeholder="Digite sua chave mestra" required />
+
+        <button type="submit" class="btn primary">Desbloquear Cofre</button>
+      </form>
+      <p id="auth-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL -->
+  <main id="app-view" class="view">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/anime.jpg" alt="Logo" class="mini-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>CYBER APK</strong>
+          <span id="shield-status" class="status off">E2EE: INATIVO</span>
+        </div>
+      </div>
+      <button id="lock-btn" class="btn ghost" type="button">Bloquear</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="shield" type="button">Escudo</button>
+      <button class="tab" data-tab="gallery" type="button">Galeria</button>
+      <button class="tab" data-tab="vault" type="button">Senhas</button>
+    </nav>
+
+    <!-- ESCUDO / E2EE -->
+    <section id="tab-shield" class="tab-panel active">
+      <div class="card">
+        <h2>Proteção de Payload (E2EE)</h2>
+        <p class="muted">Cifra mensagens/arquivos localmente antes de qualquer envio. Não substitui segurança do SO.</p>
+        <div class="row">
+          <button id="toggle-shield-btn" class="btn primary" type="button">Ativar Escudo Local</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cifrar / Decifrar Texto</h3>
+        <textarea id="payload-input" rows="3" placeholder="Digite mensagem ou JSON cifrado..."></textarea>
+        <div class="row">
+          <button id="encrypt-btn" class="btn" type="button">Cifrar (AES-GCM)</button>
+          <button id="decrypt-btn" class="btn ghost" type="button">Decifrar</button>
+        </div>
+        <textarea id="payload-output" rows="3" readonly placeholder="Saída criptografada..."></textarea>
+      </div>
+    </section>
+
+    <!-- GALERIA CRIPTOGRAFADA -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="card">
+        <h2>Galeria Criptografada</h2>
+        <p class="muted">Fotos e vídeos ficam cifrados no IndexedDB com sua chave derivada.</p>
+        <label class="btn primary file-label">
+          Adicionar Foto / Vídeo
+          <input id="media-input" type="file" accept="image/*,video/*" hidden />
+        </label>
+      </div>
+      <div id="media-list" class="grid"></div>
+    </section>
+
+    <!-- COFRE DE SENHAS -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="card">
+        <h2>Cofre de Senhas</h2>
+        <form id="secret-form" class="stack">
+          <input id="secret-title" type="text" placeholder="Serviço (ex: E-mail, Banco)" required />
+          <input id="secret-user" type="text" placeholder="Usuário / E-mail" required />
+          <input id="secret-pass" type="password" placeholder="Senha" required />
+          <button type="submit" class="btn primary">Salvar Criptografado</button>
+        </form>
+      </div>
+      <div id="secrets-list" class="stack"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
