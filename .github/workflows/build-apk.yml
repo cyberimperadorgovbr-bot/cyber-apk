@@ -28,7 +28,8 @@ jobs:
 
       - name: Install dependencies & sync Capacitor
         run: |
-          npm install
+          ls -la
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           npx cap add android || true
           npx cap sync android
 
@@ -36,10 +37,11 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: cyber-apk-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
