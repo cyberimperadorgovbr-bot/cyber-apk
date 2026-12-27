@@ -44,7 +44,6 @@
 
     .container { max-width: 740px; margin: 0 auto; padding: 14px; }
 
-    /* Notificação estilo banner Android */
     .notif-card {
       display: none;
       margin-bottom: 12px;
@@ -133,7 +132,7 @@
     }
 
     .about-box { text-align: center; }
-    .about-box p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; font-weight: 600; }
+    .about-box p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; font-weight: 600; color: var(--muted); }
     .about-logo {
       width: 92px; height: 92px; border-radius: 24px; object-fit: cover;
       border: 3px solid var(--red); margin: 4px auto 0; display: block;
@@ -153,7 +152,6 @@
     .tab { display: none; }
     .tab.active { display: block; }
 
-    /* Auth */
     .auth-overlay {
       position: fixed; inset: 0; z-index: 99; display: none;
       background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
@@ -189,7 +187,6 @@
     .verify-box.show { display: block; }
     .auth-note { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
 
-    /* Viewer */
     .viewer {
       position: fixed; inset: 0; z-index: 120; display: none;
       background: rgba(11, 11, 13, 0.96); flex-direction: column;
@@ -198,12 +195,19 @@
     .viewer.show { display: flex; }
     .viewer img, .viewer video { max-width: 100%; max-height: 76vh; border-radius: 14px; background: #000; }
     .viewer-bar { width: 100%; max-width: 740px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+
+    .pass-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pass-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .pass-actions button {
+      border: none; background: var(--red-soft); color: var(--red);
+      font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img class="avatar" src="./assets/anime.jpg" alt="Logo Cyber APK" />
+      <img class="avatar" src="./assets/anime.jpg" alt="Logo Cyber APK" onerror="this.style.background='#333'" />
       <div>
         <div class="brand-title">CYBER APK</div>
         <div class="brand-sub" id="sessionSub">Sessão: Bloqueada</div>
@@ -215,15 +219,15 @@
   <main class="container">
     <div id="notifCard" class="notif-card">
       <div class="notif-top">
-        <img class="notif-icon" src="./assets/anime.jpg" alt="Alerta" />
+        <img class="notif-icon" src="./assets/anime.jpg" alt="Alerta" onerror="this.style.background='#333'" />
         <div class="notif-meta">
-          <span id="notifTitle" class="notif-app">CYBER APK • Alerta Inteligente</span>
+          <span id="notifTitle" class="notif-app">CYBER APK • Alerta</span>
           <span id="notifTime" class="notif-time">agora</span>
         </div>
       </div>
       <div id="notifBody" class="notif-body"></div>
       <div class="notif-actions">
-        <button id="notifInvestigateBtn" class="notif-btn" type="button">Investigar Risco</button>
+        <button id="notifInvestigateBtn" class="notif-btn" type="button">Investigar</button>
         <button id="notifDismissBtn" class="notif-btn ghost" type="button">Dispensar</button>
       </div>
     </div>
@@ -243,7 +247,6 @@
       </div>
     </div>
 
-    <!-- ABA 1: COFRE -->
     <section id="tab-vault" class="tab active">
       <div class="card">
         <div class="card-head">
@@ -251,7 +254,7 @@
           <span class="badge ok">CLIQUE P/ ABRIR</span>
         </div>
         <label for="vaultKey">Chave Mestra</label>
-        <input id="vaultKey" type="password" placeholder="Ex: minha-chave-secreta" />
+        <input id="vaultKey" type="password" placeholder="Ex: minha-chave-secreta" autocomplete="off" />
         <label for="vaultFile">Fotos e Vídeos</label>
         <input id="vaultFile" type="file" accept="image/*,video/*" multiple />
         <div class="row">
@@ -263,7 +266,6 @@
       </div>
     </section>
 
-    <!-- ABA 2: SENHAS -->
     <section id="tab-pass" class="tab">
       <div class="card">
         <div class="card-head">
@@ -277,7 +279,7 @@
           <option value="Discord">Discord</option>
           <option value="TikTok">TikTok</option>
           <option value="Telegram">Telegram</option>
-          <option value="Senha Comum (Sites / APK)">Senha Comum (Sites / APK)</option>
+          <option value="Senha Comum">Senha Comum (Sites / APK)</option>
         </select>
         <label for="passAccount">Usuário / E-mail / Número</label>
         <input id="passAccount" type="text" placeholder="Ex: imperador@gmail.com" />
@@ -291,7 +293,6 @@
       </div>
     </section>
 
-    <!-- ABA 3: SITES -->
     <section id="tab-site" class="tab">
       <div class="card">
         <div class="card-head">
@@ -307,7 +308,6 @@
       </div>
     </section>
 
-    <!-- ABA 4: PROTEÇÃO -->
     <section id="tab-protect" class="tab">
       <div class="card">
         <div class="card-head">
@@ -317,14 +317,14 @@
         <div class="toggle-row">
           <div>
             <strong>Cyber Defesa</strong>
-            <div style="font-size:12px;color:var(--muted)">Bloqueio rápido, limpeza de chaves e vigilância de sessão.</div>
+            <div style="font-size:12px;color:var(--muted)">Bloqueio rápido e limpeza de sessão ao sair.</div>
           </div>
           <button id="toggleDefenseBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
         <div class="toggle-row">
           <div>
             <strong>Modo Detecção</strong>
-            <div style="font-size:12px;color:var(--muted)">Monitora foco, latência e dispara alertas estilo notificação.</div>
+            <div style="font-size:12px;color:var(--muted)">Monitora foco e dispara alertas estilo notificação.</div>
           </div>
           <button id="toggleDetectBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
@@ -341,18 +341,20 @@
           <span class="badge">OFICIAL</span>
         </div>
         <p>
-          ESSE APLICATIVO FOI DESENVOLVIDO POR CYBER IMPERADOR OFICIAL PROMOVER A SEGURANÇA DAS PESSOAS E ESSE APLICATIVO E CONTRA QUALQUER TIPO DE ATAQUE HACKERS SISTEMA APURADO PR CAPTURAR QUALQUER INFILTRADO RANSOWARE, TROJAN, VIRUS ETC QUANDO ATAQUES COMO DDOS, DOS e outros ESSE APP FOI DESENVOLVIDO EM 27/12/2026 ás 10:44
+          Aplicativo desenvolvido por <strong>Cyber Imperador</strong> com foco em segurança local.
+          Cofre de mídia com AES-GCM, gerenciador de senhas e análise heurística de sites.
+          Todo o processamento acontece no seu dispositivo — nada é enviado para servidores externos.
         </p>
-        <img class="about-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
+        <p style="font-size:12px;opacity:0.8">Versão de 27/12/2026</p>
+        <img class="about-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" onerror="this.style.background='#333'" />
       </div>
     </section>
   </main>
 
-  <!-- LOGIN / VERIFICAÇÃO DE CONTA -->
   <div id="authOverlay" class="auth-overlay show">
     <div class="auth-card">
       <div class="auth-head">
-        <img class="auth-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
+        <img class="auth-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" onerror="this.style.background='#333'" />
         <h2 style="margin:0;font-size:20px;font-weight:900">CYBER APK</h2>
         <p style="margin:0;font-size:12px;color:var(--muted)">Autenticação local e verificação de conta</p>
       </div>
@@ -363,9 +365,9 @@
       </div>
 
       <label for="authUser">Usuário ou E-mail</label>
-      <input id="authUser" type="text" placeholder="Ex: imperador@gmail.com" />
+      <input id="authUser" type="text" placeholder="Ex: imperador@gmail.com" autocomplete="username" />
       <label for="authPass">Senha</label>
-      <input id="authPass" type="password" placeholder="Digite sua senha" />
+      <input id="authPass" type="password" placeholder="Digite sua senha" autocomplete="current-password" />
 
       <div class="row">
         <button id="authSubmitBtn" class="btn btn-red" style="width:100%" type="button">Entrar no Painel</button>
@@ -388,19 +390,18 @@
 
       <div id="verifyBox" class="verify-box">
         <div id="verifyLabel" style="font-size:12px;font-weight:800;color:var(--red-dark)"></div>
-        <label for="verifyEmail">E-mail / Handle vinculado da conta</label>
-        <input id="verifyEmail" type="text" placeholder="Digite o e-mail ou handle para verificar" />
+        <label for="verifyEmail">E-mail / Handle vinculado</label>
+        <input id="verifyEmail" type="text" placeholder="Digite o e-mail ou handle" />
         <div class="row">
           <button id="confirmProviderBtn" class="btn btn-red" type="button">Verificar & Vincular</button>
           <button id="cancelProviderBtn" class="btn btn-outline" type="button">Cancelar</button>
         </div>
       </div>
 
-      <div id="authFeedback" class="auth-note">Sem OAuth externo: contas vinculadas ficam salvas localmente.</div>
+      <div id="authFeedback" class="auth-note">Contas ficam salvas apenas no seu dispositivo (localStorage).</div>
     </div>
   </div>
 
-  <!-- VISUALIZADOR -->
   <div id="viewerModal" class="viewer">
     <div class="viewer-bar">
       <strong id="viewerTitle">Mídia</strong>
@@ -459,7 +460,6 @@
       document.getElementById('scanSiteBtn').click();
     });
 
-    // Abas
     document.querySelectorAll('.nav button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
@@ -469,7 +469,6 @@
       });
     });
 
-    // Auth + verificação de provedor
     const AUTH_KEY = 'cyber_accounts_v5';
     let authMode = 'login';
     let pendingProvider = null;
@@ -490,27 +489,37 @@
       document.getElementById('authPass').value = '';
       document.getElementById('verifyBox').classList.remove('show');
       authOverlay.classList.add('show');
+      document.getElementById('sessionSub').textContent = 'Sessão: Bloqueada';
     }
     document.getElementById('killBtn').addEventListener('click', lockApp);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && defenseOn) lockApp();
-      if (!document.hidden && detectOn) sendSmartAlert('CYBER APK • Sentinela', 'Olá chefe, retorno detectado — sessão revalidada.', false);
+      if (!document.hidden && detectOn) {
+        sendSmartAlert('CYBER APK • Sentinela', 'Retorno detectado — sessão revalidada.', false);
+      }
     });
     window.addEventListener('pagehide', () => { if (defenseOn) lockApp(); });
 
     function enterSession(label) {
       document.getElementById('sessionSub').textContent = 'Sessão: ' + label;
       authOverlay.classList.remove('show');
-      sendSmartAlert('CYBER APK • Escudo Ativo', `Olá chefe, sessão ${label} ativa e monitorando.`, false);
+      sendSmartAlert('CYBER APK • Escudo Ativo', `Sessão ${label} ativa e monitorando.`, false);
     }
 
     document.getElementById('authSubmitBtn').addEventListener('click', () => {
       const user = (document.getElementById('authUser').value || '').trim();
       const pass = document.getElementById('authPass').value || '';
-      if (!user || !pass) { authFeedback.textContent = 'Preencha usuário/e-mail e senha.'; return; }
+      if (!user || !pass) {
+        authFeedback.textContent = 'Preencha usuário/e-mail e senha.';
+        return;
+      }
       const acc = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
       const key = user.toLowerCase();
       if (authMode === 'signup') {
+        if (acc[key]) {
+          authFeedback.textContent = 'Essa conta já existe. Use "Entrar".';
+          return;
+        }
         acc[key] = { user, pass };
         localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
         enterSession(user);
@@ -537,8 +546,12 @@
     });
     document.getElementById('confirmProviderBtn').addEventListener('click', () => {
       const handle = (document.getElementById('verifyEmail').value || '').trim();
-      if (!handle || !handle.includes('@') && pendingProvider === 'Google') {
-        authFeedback.textContent = 'Informe um e-mail válido para vincular a conta Google.';
+      if (!handle) {
+        authFeedback.textContent = 'Informe um e-mail ou handle para vincular.';
+        return;
+      }
+      if (pendingProvider === 'Google' && !handle.includes('@')) {
+        authFeedback.textContent = 'Para Google, informe um e-mail válido.';
         return;
       }
       const acc = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
@@ -549,7 +562,6 @@
       enterSession(`${pendingProvider} • ${handle}`);
     });
 
-    // AES-GCM
     async function deriveKey(pass, salt) {
       const enc = new TextEncoder();
       const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
@@ -559,7 +571,6 @@
       );
     }
 
-    // Viewer + Download
     const viewerModal = document.getElementById('viewerModal');
     const viewerBody = document.getElementById('viewerBody');
     function openViewer(blob, type, title) {
@@ -588,7 +599,6 @@
       currentViewerBlob = null;
     });
 
-    // Cofre AES-GCM
     function openVaultDB() {
       return new Promise((res, rej) => {
         const q = indexedDB.open('CyberEncryptedVaultDB_v2', 1);
@@ -599,37 +609,45 @@
     }
 
     async function renderVault() {
-      const db = await openVaultDB();
-      const items = await new Promise((res, rej) => {
-        const q = db.transaction('media', 'readonly').objectStore('media').getAll();
-        q.onsuccess = () => res(q.result || []);
-        q.onerror = () => rej(q.error);
-      });
-      document.getElementById('statVault').textContent = String(items.length);
-      const grid = document.getElementById('vaultGrid');
-      grid.innerHTML = '';
-      for (const it of items) {
-        const tile = document.createElement('div');
-        tile.className = 'media-tile';
-        const thumb = document.createElement('img');
-        thumb.src = './assets/anime.jpg';
-        thumb.className = 'media-thumb';
-        const tag = document.createElement('span');
-        tag.className = 'media-tag';
-        tag.textContent = (it.type || '').startsWith('video/') ? 'AES VÍDEO' : 'AES FOTO';
-        tile.append(thumb, tag);
-        tile.addEventListener('click', async () => {
-          const pass = document.getElementById('vaultKey').value;
-          if (!pass) { sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, informe a Chave Mestra para abrir a mídia.', true); return; }
-          try {
-            const key = await deriveKey(pass, new Uint8Array(it.salt));
-            const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(it.iv) }, key, new Uint8Array(it.ct));
-            openViewer(new Blob([pt], { type: it.type }), it.type, it.name);
-          } catch {
-            sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, chave incorreta — não deu para decifrar.', true);
-          }
+      try {
+        const db = await openVaultDB();
+        const items = await new Promise((res, rej) => {
+          const q = db.transaction('media', 'readonly').objectStore('media').getAll();
+          q.onsuccess = () => res(q.result || []);
+          q.onerror = () => rej(q.error);
         });
-        grid.appendChild(tile);
+        document.getElementById('statVault').textContent = String(items.length);
+        const grid = document.getElementById('vaultGrid');
+        grid.innerHTML = '';
+        for (const it of items) {
+          const tile = document.createElement('div');
+          tile.className = 'media-tile';
+          const thumb = document.createElement('img');
+          thumb.src = './assets/anime.jpg';
+          thumb.className = 'media-thumb';
+          thumb.onerror = () => { thumb.style.background = '#333'; };
+          const tag = document.createElement('span');
+          tag.className = 'media-tag';
+          tag.textContent = (it.type || '').startsWith('video/') ? 'AES VÍDEO' : 'AES FOTO';
+          tile.append(thumb, tag);
+          tile.addEventListener('click', async () => {
+            const pass = document.getElementById('vaultKey').value;
+            if (!pass) {
+              sendSmartAlert('CYBER APK • Cofre', 'Informe a Chave Mestra para abrir a mídia.', true);
+              return;
+            }
+            try {
+              const key = await deriveKey(pass, new Uint8Array(it.salt));
+              const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(it.iv) }, key, new Uint8Array(it.ct));
+              openViewer(new Blob([pt], { type: it.type }), it.type, it.name);
+            } catch {
+              sendSmartAlert('CYBER APK • Cofre', 'Chave incorreta — não foi possível decifrar.', true);
+            }
+          });
+          grid.appendChild(tile);
+        }
+      } catch (e) {
+        console.warn('Erro ao carregar cofre:', e);
       }
     }
 
@@ -637,7 +655,7 @@
       const pass = document.getElementById('vaultKey').value;
       const files = [...document.getElementById('vaultFile').files];
       if (!pass || !files.length) {
-        sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, informe a chave e selecione foto/vídeo.', true);
+        sendSmartAlert('CYBER APK • Cofre', 'Informe a chave e selecione foto/vídeo.', true);
         return;
       }
       const statusEl = document.getElementById('vaultStatus');
@@ -649,7 +667,13 @@
           const iv = crypto.getRandomValues(new Uint8Array(12));
           const key = await deriveKey(pass, salt);
           const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await f.arrayBuffer());
-          prepared.push({ name: f.name, type: f.type || 'application/octet-stream', salt: [...salt], iv: [...iv], ct: [...new Uint8Array(ct)] });
+          prepared.push({
+            name: f.name,
+            type: f.type || 'application/octet-stream',
+            salt: [...salt],
+            iv: [...iv],
+            ct: [...new Uint8Array(ct)]
+          });
         }
         const db = await openVaultDB();
         await new Promise((res, rej) => {
@@ -661,33 +685,65 @@
         document.getElementById('vaultFile').value = '';
         statusEl.textContent = `${prepared.length} mídia(s) salva(s). Original da galeria intacto.`;
         await renderVault();
-        sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, mídia cifrada e salva no cofre.', false);
+        sendSmartAlert('CYBER APK • Cofre', 'Mídia cifrada e salva no cofre.', false);
       } catch (err) {
         statusEl.textContent = 'Erro ao cifrar: ' + (err && err.message ? err.message : 'IndexedDB');
       }
     });
 
     document.getElementById('clearVaultBtn').addEventListener('click', async () => {
-      if (!confirm('Apagar todas as mídias cifradas dentro do cofre? (A galeria do celular não é alterada)')) return;
-      const db = await openVaultDB();
-      await new Promise((res, rej) => {
-        const tx = db.transaction('media', 'readwrite');
-        tx.objectStore('media').clear();
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-      document.getElementById('vaultStatus').textContent = 'Cofre limpo.';
-      await renderVault();
+      if (!confirm('Apagar todas as mídias cifradas do cofre? (A galeria do celular não é alterada)')) return;
+      try {
+        const db = await openVaultDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('media', 'readwrite');
+          tx.objectStore('media').clear();
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+        document.getElementById('vaultStatus').textContent = 'Cofre limpo.';
+        await renderVault();
+      } catch (e) {
+        sendSmartAlert('CYBER APK • Cofre', 'Erro ao limpar o cofre.', true);
+      }
     });
 
-    // Senhas
     const PASS_KEY = 'cyber_passwords_v2';
     function renderPass() {
       const arr = JSON.parse(localStorage.getItem(PASS_KEY) || '[]');
-      document.getElementById('passList').innerHTML = arr.map(p =>
-        `<div class="item"><span class="badge">${p.cat}</span> <strong>${p.acc}</strong><br>Senha: <code>${p.sec}</code></div>`
-      ).join('');
+      const list = document.getElementById('passList');
+      if (!arr.length) {
+        list.innerHTML = '<div class="item" style="color:var(--muted)">Nenhuma senha salva ainda.</div>';
+        return;
+      }
+      list.innerHTML = arr.map((p, i) => `
+        <div class="item pass-item">
+          <div>
+            <span class="badge">${p.cat}</span> <strong>${p.acc}</strong><br>
+            Senha: <code id="pass-val-${i}">••••••••</code>
+          </div>
+          <div class="pass-actions">
+            <button type="button" onclick="togglePass(${i}, '${String(p.sec).replace(/'/g, "\\'")}')">Mostrar</button>
+            <button type="button" onclick="deletePass(${i})">Apagar</button>
+          </div>
+        </div>
+      `).join('');
     }
+    window.togglePass = function(i, sec) {
+      const el = document.getElementById('pass-val-' + i);
+      if (el.textContent === '••••••••') {
+        el.textContent = sec;
+      } else {
+        el.textContent = '••••••••';
+      }
+    };
+    window.deletePass = function(i) {
+      if (!confirm('Apagar esta senha?')) return;
+      const arr = JSON.parse(localStorage.getItem(PASS_KEY) || '[]');
+      arr.splice(i, 1);
+      localStorage.setItem(PASS_KEY, JSON.stringify(arr));
+      renderPass();
+    };
     document.getElementById('genPassBtn').addEventListener('click', () => {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*';
       const rnd = crypto.getRandomValues(new Uint8Array(16));
@@ -697,23 +753,30 @@
       const cat = document.getElementById('passCategory').value;
       const acc = document.getElementById('passAccount').value.trim();
       const sec = document.getElementById('passSecret').value;
-      if (!acc || !sec) return;
+      if (!acc || !sec) {
+        sendSmartAlert('CYBER APK • Senhas', 'Preencha usuário e senha.', true);
+        return;
+      }
       const arr = JSON.parse(localStorage.getItem(PASS_KEY) || '[]');
       arr.unshift({ cat, acc, sec });
       localStorage.setItem(PASS_KEY, JSON.stringify(arr.slice(0, 100)));
       document.getElementById('passSecret').value = '';
+      document.getElementById('passAccount').value = '';
       renderPass();
+      sendSmartAlert('CYBER APK • Senhas', 'Senha salva com sucesso.', false);
     });
 
-    // Sites
     document.getElementById('scanSiteBtn').addEventListener('click', async () => {
       const raw = document.getElementById('siteUrl').value.trim();
       if (!raw) return;
       lastCheckedUrl = raw;
       let u;
-      try { u = new URL(raw); } catch { sendSmartAlert('CYBER APK • Sites', 'Olá chefe, URL inválida.', true); return; }
+      try { u = new URL(raw.startsWith('http') ? raw : 'https://' + raw); } catch {
+        sendSmartAlert('CYBER APK • Sites', 'URL inválida.', true);
+        return;
+      }
       const isHttps = u.protocol === 'https:';
-      const susp = /@|xn--|bit\.ly|tinyurl|ngrok|login-verify/.test(raw.toLowerCase());
+      const susp = /@|xn--|bit\.ly|tinyurl|ngrok|login-verify|free-.*gift|verify-account/.test(raw.toLowerCase());
       const t0 = performance.now();
       let reach = 'Sem resposta direta (CORS/rede)';
       try {
@@ -721,25 +784,26 @@
         setTimeout(() => ctrl.abort(), 3500);
         await fetch(u.href, { mode: 'no-cors', signal: ctrl.signal });
         reach = `Acessível em ${(performance.now() - t0).toFixed(0)}ms`;
-      } catch { reach = 'Bloqueado/Offline/Timeout'; }
-      const risk = (!isHttps || susp) ? 'ALTO' : 'SUAVE';
+      } catch {
+        reach = 'Bloqueado / Offline / Timeout';
+      }
+      const risk = (!isHttps || susp) ? 'ALTO' : 'BAIXO';
       document.getElementById('siteReport').innerHTML = `
         <div class="item">
           <strong>Domínio:</strong> ${u.hostname}<br>
           <strong>TLS:</strong> ${isHttps ? 'HTTPS ativo' : 'Sem HTTPS'}<br>
           <strong>Alcance:</strong> ${reach}<br>
-          <strong>Risco:</strong> ${risk}
+          <strong>Risco heurístico:</strong> <span style="color:${risk === 'ALTO' ? 'var(--red)' : 'var(--ok)'}">${risk}</span>
         </div>`;
       sendSmartAlert(
         'CYBER APK • Raio-X',
         risk === 'ALTO'
-          ? `Olá chefe, ${u.hostname} apresentou risco ALTO — investigando e evitando exposição.`
-          : `Olá chefe, ${u.hostname} tá suave sem risco óbvio na heurística.`,
+          ? `${u.hostname} apresentou risco ALTO — evite inserir dados sensíveis.`
+          : `${u.hostname} parece seguro na análise heurística local.`,
         risk === 'ALTO'
       );
     });
 
-    // Proteção
     function syncShieldStat() {
       document.getElementById('statShield').textContent = (defenseOn || detectOn) ? 'ON' : 'OFF';
     }
@@ -758,10 +822,10 @@
       pushLog('Modo Detecção: ' + (detectOn ? 'LIGADO' : 'DESLIGADO'));
     });
     document.getElementById('runSweepBtn').addEventListener('click', () => {
-      sendSmartAlert('CYBER APK • Varredura', 'Olá chefe, varredura local concluída — sem anomalia no app.', false);
+      sendSmartAlert('CYBER APK • Varredura', 'Varredura local concluída — nenhuma anomalia detectada no app.', false);
     });
     document.getElementById('containmentBtn').addEventListener('click', () => {
-      sendSmartAlert('CYBER APK • Contenção', 'Olá chefe, contenção ativada — bloqueando painel.', true);
+      sendSmartAlert('CYBER APK • Contenção', 'Contenção ativada — bloqueando painel.', true);
       setTimeout(lockApp, 600);
     });
 
