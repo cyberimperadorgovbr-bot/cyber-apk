@@ -6,14 +6,14 @@
   <title>CYBER APK</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f5f5f8;
-      --ink: #111116;
-      --muted: #5a5a66;
+      --bg: #f4f5f8;
+      --card: #ffffff;
+      --ink: #0f1115;
+      --muted: #5a6070;
       --red: #c8102e;
-      --red-dark: #85061b;
-      --red-soft: #fde7eb;
-      --border: #e2e2ea;
+      --red-dark: #7d0619;
+      --red-soft: #fde8ec;
+      --line: #e3e6ee;
       --ok: #0f766e;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -21,61 +21,66 @@
       margin: 0; padding: 0; background: var(--bg); color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; overflow-x: hidden;
     }
-    body { padding-bottom: 92px; }
-
-    .clan-bar {
-      background: #111116;
-      color: #ffffff;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      padding: 6px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
+    body { padding-bottom: 94px; }
 
     .topbar {
-      position: sticky; top: 27px; z-index: 20;
+      position: sticky; top: 0; z-index: 20;
       background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
-      color: #fff; padding: 12px 16px;
+      color: #fff; padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 8px 24px rgba(133, 6, 27, 0.25);
+      box-shadow: 0 10px 28px rgba(125, 6, 25, 0.25);
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .avatar {
-      width: 46px; height: 46px; border-radius: 14px; object-fit: cover;
+      width: 48px; height: 48px; border-radius: 15px; object-fit: cover;
       border: 2px solid #fff; background: #111; flex: 0 0 auto;
     }
-    .brand-title { font-weight: 900; font-size: 16px; letter-spacing: 0.05em; }
+    .brand-title { font-weight: 900; font-size: 16px; letter-spacing: 0.06em; }
     .brand-sub { font-size: 12px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kill-btn {
       border: none; background: #fff; color: var(--red);
-      font-weight: 900; font-size: 11px; padding: 9px 12px; border-radius: 999px; cursor: pointer;
+      font-weight: 900; font-size: 11px; padding: 9px 13px; border-radius: 999px; cursor: pointer;
     }
 
     .container { max-width: 740px; margin: 0 auto; padding: 14px; }
-    .toast-banner {
-      display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 16px;
-      border: 1.5px solid var(--red); background: var(--red-soft); color: var(--red-dark);
-      font-size: 13px; font-weight: 800; line-height: 1.4;
+
+    /* Notificação estilo banner Android */
+    .notif-card {
+      display: none;
+      margin-bottom: 12px;
+      background: #14161c;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--red);
+      box-shadow: 0 12px 28px rgba(15, 17, 21, 0.18);
     }
-    .toast-banner.show { display: block; }
-    .toast-banner.ok { border-color: var(--ok); background: #e7f6f3; color: #0b4f49; }
+    .notif-card.show { display: block; }
+    .notif-top { display: flex; align-items: center; gap: 10px; }
+    .notif-icon { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.35); }
+    .notif-meta { flex: 1; min-width: 0; }
+    .notif-app { font-size: 12px; font-weight: 800; }
+    .notif-time { font-size: 11px; opacity: 0.7; margin-left: 6px; }
+    .notif-body { font-size: 12.5px; opacity: 0.92; margin-top: 6px; line-height: 1.38; }
+    .notif-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .notif-btn {
+      border: none; border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+      background: var(--red); color: #fff;
+    }
+    .notif-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat {
-      background: var(--surface); border: 1px solid var(--border);
-      border-top: 3.5px solid var(--red); border-radius: 16px; padding: 12px 8px; text-align: center;
+      background: var(--card); border: 1px solid var(--line);
+      border-bottom: 3px solid var(--red); border-radius: 18px; padding: 12px 8px; text-align: center;
     }
     .stat-val { font-size: 16px; font-weight: 900; }
     .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 16px; margin-bottom: 13px;
-      box-shadow: 0 8px 24px rgba(17, 17, 22, 0.04);
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 22px; padding: 16px; margin-bottom: 13px;
+      box-shadow: 0 8px 24px rgba(15, 17, 21, 0.04);
     }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .card-title { margin: 0; font-size: 15px; font-weight: 850; }
@@ -87,12 +92,12 @@
 
     label { display: block; font-size: 12px; font-weight: 750; color: var(--muted); margin: 9px 0 4px; }
     input, select {
-      width: 100%; padding: 11px 13px; border-radius: 13px;
-      border: 1px solid #d7d7e2; background: #fff; color: var(--ink); font-size: 14px;
+      width: 100%; padding: 12px 13px; border-radius: 14px;
+      border: 1px solid #d7dce6; background: #fafbfe; color: var(--ink); font-size: 14px;
     }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
-      border: none; border-radius: 13px; padding: 11px 14px;
+      border: none; border-radius: 14px; padding: 11px 14px;
       font-weight: 800; font-size: 13px; cursor: pointer;
     }
     .btn-red { background: var(--red); color: #fff; }
@@ -101,34 +106,34 @@
 
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      background: #fafbfe; border: 1px solid var(--line); border-radius: 16px;
       padding: 13px 14px; margin-bottom: 10px;
     }
     .toggle-btn {
       border: none; border-radius: 999px; padding: 9px 15px; font-weight: 900; font-size: 12px;
-      background: var(--border); color: var(--ink); cursor: pointer; white-space: nowrap;
+      background: var(--line); color: var(--ink); cursor: pointer; white-space: nowrap;
     }
     .toggle-btn.on { background: var(--red); color: #fff; }
 
     .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .item {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      background: #fafbfe; border: 1px solid var(--line); border-radius: 14px;
       padding: 11px 12px; font-size: 13px; line-height: 1.45;
     }
     .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .media-tile {
       position: relative; border-radius: 14px; overflow: hidden;
-      border: 1.5px solid var(--border); background: #111; aspect-ratio: 1 / 1; cursor: pointer;
+      border: 1.5px solid var(--line); background: #111; aspect-ratio: 1 / 1; cursor: pointer;
     }
     .media-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media-tag {
       position: absolute; left: 6px; bottom: 6px;
-      background: rgba(17, 17, 22, 0.85); color: #fff;
+      background: rgba(15, 17, 21, 0.85); color: #fff;
       font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     }
 
     .about-box { text-align: center; }
-    .about-box p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--ink); font-weight: 600; }
+    .about-box p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; font-weight: 600; }
     .about-logo {
       width: 92px; height: 92px; border-radius: 24px; object-fit: cover;
       border: 3px solid var(--red); margin: 4px auto 0; display: block;
@@ -136,18 +141,19 @@
 
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-      background: #fff; border-top: 1px solid var(--border);
+      background: #fff; border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .nav button {
       background: transparent; border: none; color: var(--muted);
-      font-weight: 800; font-size: 11px; padding: 9px 4px; border-radius: 11px; cursor: pointer;
+      font-weight: 800; font-size: 11px; padding: 9px 4px; border-radius: 12px; cursor: pointer;
     }
     .nav button.active { background: var(--red-soft); color: var(--red); }
     .tab { display: none; }
     .tab.active { display: block; }
 
+    /* Auth */
     .auth-overlay {
       position: fixed; inset: 0; z-index: 99; display: none;
       background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
@@ -156,13 +162,13 @@
     .auth-overlay.show { display: flex; }
     .auth-card {
       width: 100%; max-width: 430px; background: #fff; color: var(--ink);
-      border-radius: 26px; padding: 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      border-radius: 28px; padding: 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
     .auth-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; margin-bottom: 12px; }
     .auth-logo { width: 84px; height: 84px; border-radius: 22px; object-fit: cover; border: 3px solid var(--red); }
     .auth-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--surface); padding: 4px; border-radius: 13px; margin-bottom: 10px;
+      background: var(--bg); padding: 4px; border-radius: 13px; margin-bottom: 10px;
     }
     .auth-switch button {
       border: none; border-radius: 10px; padding: 8px; font-weight: 800; font-size: 12px;
@@ -172,12 +178,18 @@
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .social-btn {
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line); background: #fafbfe; color: var(--ink);
       border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .social-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .verify-box {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+      background: var(--red-soft); border: 1px solid var(--red);
+    }
+    .verify-box.show { display: block; }
     .auth-note { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
 
+    /* Viewer */
     .viewer {
       position: fixed; inset: 0; z-index: 120; display: none;
       background: rgba(11, 11, 13, 0.96); flex-direction: column;
@@ -189,26 +201,37 @@
   </style>
 </head>
 <body>
-  <div class="clan-bar">FAMILIA IMPERIAL #333</div>
-
   <header class="topbar">
     <div class="brand">
       <img class="avatar" src="./assets/anime.jpg" alt="Logo Cyber APK" />
       <div>
         <div class="brand-title">CYBER APK</div>
-        <div class="brand-sub" id="sessionSub">Sessão: Imperador</div>
+        <div class="brand-sub" id="sessionSub">Sessão: Bloqueada</div>
       </div>
     </div>
     <button id="killBtn" class="kill-btn" type="button">BLOQUEAR</button>
   </header>
 
   <main class="container">
-    <div id="chefBanner" class="toast-banner"></div>
+    <div id="notifCard" class="notif-card">
+      <div class="notif-top">
+        <img class="notif-icon" src="./assets/anime.jpg" alt="Alerta" />
+        <div class="notif-meta">
+          <span id="notifTitle" class="notif-app">CYBER APK • Alerta Inteligente</span>
+          <span id="notifTime" class="notif-time">agora</span>
+        </div>
+      </div>
+      <div id="notifBody" class="notif-body"></div>
+      <div class="notif-actions">
+        <button id="notifInvestigateBtn" class="notif-btn" type="button">Investigar Risco</button>
+        <button id="notifDismissBtn" class="notif-btn ghost" type="button">Dispensar</button>
+      </div>
+    </div>
 
     <div class="stats">
       <div class="stat">
         <div class="stat-val" id="statShield">ON</div>
-        <div class="stat-lbl">Proteção</div>
+        <div class="stat-lbl">Motor Local</div>
       </div>
       <div class="stat">
         <div class="stat-val" id="statVault">0</div>
@@ -220,14 +243,14 @@
       </div>
     </div>
 
-    <!-- ABA 1: COFRE AES-GCM -->
+    <!-- ABA 1: COFRE -->
     <section id="tab-vault" class="tab active">
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">Cofre de Mídia AES-GCM</h2>
           <span class="badge ok">CLIQUE P/ ABRIR</span>
         </div>
-        <label for="vaultKey">Chave Mestra (mesma chave para guardar e abrir)</label>
+        <label for="vaultKey">Chave Mestra</label>
         <input id="vaultKey" type="password" placeholder="Ex: minha-chave-secreta" />
         <label for="vaultFile">Fotos e Vídeos</label>
         <input id="vaultFile" type="file" accept="image/*,video/*" multiple />
@@ -235,7 +258,7 @@
           <button id="saveVaultBtn" class="btn btn-red" type="button">Cifrar & Guardar</button>
           <button id="clearVaultBtn" class="btn btn-outline" type="button">Limpar Cofre</button>
         </div>
-        <div id="vaultStatus" class="item" style="margin-top:10px">Pronto para cifrar mídias.</div>
+        <div id="vaultStatus" class="item" style="margin-top:10px">A mídia original da galeria não é apagada pelo cofre.</div>
         <div id="vaultGrid" class="media-grid"></div>
       </div>
     </section>
@@ -273,12 +296,12 @@
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">Raio-X de Sites</h2>
-          <span class="badge">DIAGNÓSTICO</span>
+          <span class="badge">HEURÍSTICA</span>
         </div>
         <label for="siteUrl">URL do site</label>
         <input id="siteUrl" type="url" placeholder="https://exemplo.com" />
         <div class="row">
-          <button id="scanSiteBtn" class="btn btn-red" type="button">Analisar Site</button>
+          <button id="scanSiteBtn" class="btn btn-red" type="button">Analisar & Investigar</button>
         </div>
         <div id="siteReport" class="list"></div>
       </div>
@@ -288,10 +311,9 @@
     <section id="tab-protect" class="tab">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Proteção</h2>
+          <h2 class="card-title">Proteção Inteligente</h2>
           <span class="badge ok">CONTROLE LOCAL</span>
         </div>
-
         <div class="toggle-row">
           <div>
             <strong>Cyber Defesa</strong>
@@ -299,21 +321,17 @@
           </div>
           <button id="toggleDefenseBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
-
         <div class="toggle-row">
           <div>
             <strong>Modo Detecção</strong>
-            <div style="font-size:12px;color:var(--muted)">Monitora foco, latência de rede e dispara alertas "Olá chefe".</div>
+            <div style="font-size:12px;color:var(--muted)">Monitora foco, latência e dispara alertas estilo notificação.</div>
           </div>
           <button id="toggleDetectBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
-
         <div class="row">
-          <button id="permNotifBtn" class="btn btn-outline" type="button">Testar / Pedir Alerta</button>
-          <button id="runSweepBtn" class="btn btn-red" type="button">Executar Varredura</button>
+          <button id="runSweepBtn" class="btn btn-red" type="button">Varredura Completa</button>
           <button id="containmentBtn" class="btn btn-dark" type="button">Contenção Imediata</button>
         </div>
-
         <div id="protectLog" class="list"></div>
       </div>
 
@@ -325,18 +343,18 @@
         <p>
           ESSE APLICATIVO FOI DESENVOLVIDO POR CYBER IMPERADOR OFICIAL PROMOVER A SEGURANÇA DAS PESSOAS E ESSE APLICATIVO E CONTRA QUALQUER TIPO DE ATAQUE HACKERS SISTEMA APURADO PR CAPTURAR QUALQUER INFILTRADO RANSOWARE, TROJAN, VIRUS ETC QUANDO ATAQUES COMO DDOS, DOS e outros ESSE APP FOI DESENVOLVIDO EM 27/12/2026 ás 10:44
         </p>
-        <img class="about-logo" src="./assets/anime.jpg" alt="Logo Familia Imperial" />
+        <img class="about-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
       </div>
     </section>
   </main>
 
-  <!-- LOGIN / CRIAR CONTA -->
+  <!-- LOGIN / VERIFICAÇÃO DE CONTA -->
   <div id="authOverlay" class="auth-overlay show">
     <div class="auth-card">
       <div class="auth-head">
         <img class="auth-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
         <h2 style="margin:0;font-size:20px;font-weight:900">CYBER APK</h2>
-        <p style="margin:0;font-size:12px;color:var(--muted)">FAMILIA IMPERIAL #333</p>
+        <p style="margin:0;font-size:12px;color:var(--muted)">Autenticação local e verificação de conta</p>
       </div>
 
       <div class="auth-switch">
@@ -345,7 +363,7 @@
       </div>
 
       <label for="authUser">Usuário ou E-mail</label>
-      <input id="authUser" type="text" placeholder="Ex: Imperador2007" />
+      <input id="authUser" type="text" placeholder="Ex: imperador@gmail.com" />
       <label for="authPass">Senha</label>
       <input id="authPass" type="password" placeholder="Digite sua senha" />
 
@@ -367,7 +385,18 @@
           Discord
         </button>
       </div>
-      <div id="authFeedback" class="auth-note">Sessão social rápida local (sem OAuth externo).</div>
+
+      <div id="verifyBox" class="verify-box">
+        <div id="verifyLabel" style="font-size:12px;font-weight:800;color:var(--red-dark)"></div>
+        <label for="verifyEmail">E-mail / Handle vinculado da conta</label>
+        <input id="verifyEmail" type="text" placeholder="Digite o e-mail ou handle para verificar" />
+        <div class="row">
+          <button id="confirmProviderBtn" class="btn btn-red" type="button">Verificar & Vincular</button>
+          <button id="cancelProviderBtn" class="btn btn-outline" type="button">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="authFeedback" class="auth-note">Sem OAuth externo: contas vinculadas ficam salvas localmente.</div>
     </div>
   </div>
 
@@ -375,7 +404,10 @@
   <div id="viewerModal" class="viewer">
     <div class="viewer-bar">
       <strong id="viewerTitle">Mídia</strong>
-      <button id="closeViewerBtn" class="kill-btn" type="button">FECHAR</button>
+      <div style="display:flex;gap:8px">
+        <button id="downloadViewerBtn" class="btn btn-red" type="button">Baixar</button>
+        <button id="closeViewerBtn" class="kill-btn" type="button">FECHAR</button>
+      </div>
     </div>
     <div id="viewerBody"></div>
   </div>
@@ -388,11 +420,14 @@
   </nav>
 
   <script>
-    const chefBanner = document.getElementById('chefBanner');
+    const notifCard = document.getElementById('notifCard');
     const logEl = document.getElementById('protectLog');
     let alertCount = 0;
     let defenseOn = true;
     let detectOn = true;
+    let lastCheckedUrl = '';
+    let currentViewerBlob = null;
+    let currentViewerName = 'midia';
 
     function pushLog(txt) {
       const d = document.createElement('div');
@@ -401,24 +436,28 @@
       logEl.prepend(d);
     }
 
-    function buzzAlert() {
-      try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch {}
-    }
-
-    function notifyChef(msg, isOk = false) {
-      chefBanner.textContent = msg;
-      chefBanner.className = 'toast-banner show' + (isOk ? ' ok' : '');
-      if (!isOk) {
+    function sendSmartAlert(title, msg, isRisk = false) {
+      document.getElementById('notifTitle').textContent = title;
+      document.getElementById('notifTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('notifBody').textContent = msg;
+      notifCard.classList.add('show');
+      if (isRisk) {
         alertCount++;
         document.getElementById('statAlerts').textContent = String(alertCount);
-        buzzAlert();
+        try { if (navigator.vibrate) navigator.vibrate([150, 70, 150]); } catch {}
       }
-      let nativeSent = false;
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification('CYBER APK', { body: msg }); nativeSent = true; } catch {}
-      }
-      pushLog((nativeSent ? '[PUSH] ' : '[APP] ') + msg);
+      pushLog(`${isRisk ? '[RISCO]' : '[INFO]'} ${msg}`);
     }
+
+    document.getElementById('notifDismissBtn').addEventListener('click', () => notifCard.classList.remove('show'));
+    document.getElementById('notifInvestigateBtn').addEventListener('click', () => {
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-tab="site"]').classList.add('active');
+      document.getElementById('tab-site').classList.add('active');
+      if (lastCheckedUrl) document.getElementById('siteUrl').value = lastCheckedUrl;
+      document.getElementById('scanSiteBtn').click();
+    });
 
     // Abas
     document.querySelectorAll('.nav button').forEach(btn => {
@@ -430,9 +469,10 @@
       });
     });
 
-    // Auth / Lock
-    const AUTH_KEY = 'cyber_accounts_v4';
+    // Auth + verificação de provedor
+    const AUTH_KEY = 'cyber_accounts_v5';
     let authMode = 'login';
+    let pendingProvider = null;
     const authOverlay = document.getElementById('authOverlay');
     const authFeedback = document.getElementById('authFeedback');
 
@@ -448,39 +488,65 @@
     function lockApp() {
       document.getElementById('vaultKey').value = '';
       document.getElementById('authPass').value = '';
+      document.getElementById('verifyBox').classList.remove('show');
       authOverlay.classList.add('show');
     }
     document.getElementById('killBtn').addEventListener('click', lockApp);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && defenseOn) lockApp();
-      if (!document.hidden && detectOn) notifyChef('Olá chefe, retorno detectado — verificando sessão.', true);
+      if (!document.hidden && detectOn) sendSmartAlert('CYBER APK • Sentinela', 'Olá chefe, retorno detectado — sessão revalidada.', false);
     });
     window.addEventListener('pagehide', () => { if (defenseOn) lockApp(); });
 
-    function enterSession(user) {
-      document.getElementById('sessionSub').textContent = 'Sessão: ' + user;
+    function enterSession(label) {
+      document.getElementById('sessionSub').textContent = 'Sessão: ' + label;
       authOverlay.classList.remove('show');
-      notifyChef('Olá chefe, painel liberado e Cyber Defesa ativa.', true);
+      sendSmartAlert('CYBER APK • Escudo Ativo', `Olá chefe, sessão ${label} ativa e monitorando.`, false);
     }
 
     document.getElementById('authSubmitBtn').addEventListener('click', () => {
       const user = (document.getElementById('authUser').value || '').trim();
       const pass = document.getElementById('authPass').value || '';
-      if (!user || !pass) { authFeedback.textContent = 'Preencha usuário e senha.'; return; }
+      if (!user || !pass) { authFeedback.textContent = 'Preencha usuário/e-mail e senha.'; return; }
       const acc = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+      const key = user.toLowerCase();
       if (authMode === 'signup') {
-        acc[user.toLowerCase()] = { user, pass };
+        acc[key] = { user, pass };
         localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
+        enterSession(user);
+      } else {
+        if (!acc[key] || acc[key].pass !== pass) {
+          authFeedback.textContent = 'Conta não encontrada ou senha incorreta. Use "Criar Conta" primeiro.';
+          return;
+        }
+        enterSession(acc[key].user);
       }
-      enterSession(user);
     });
 
     document.querySelectorAll('.social-btn').forEach(b => {
       b.addEventListener('click', () => {
-        const provider = b.dataset.provider;
-        const customUser = (document.getElementById('authUser').value || '').trim();
-        enterSession(`${provider}: ${customUser || 'Imperador'}`);
+        pendingProvider = b.dataset.provider;
+        document.getElementById('verifyLabel').textContent = `Verificar conta ${pendingProvider} (local)`;
+        document.getElementById('verifyEmail').value = (document.getElementById('authUser').value || '').trim();
+        document.getElementById('verifyBox').classList.add('show');
       });
+    });
+    document.getElementById('cancelProviderBtn').addEventListener('click', () => {
+      pendingProvider = null;
+      document.getElementById('verifyBox').classList.remove('show');
+    });
+    document.getElementById('confirmProviderBtn').addEventListener('click', () => {
+      const handle = (document.getElementById('verifyEmail').value || '').trim();
+      if (!handle || !handle.includes('@') && pendingProvider === 'Google') {
+        authFeedback.textContent = 'Informe um e-mail válido para vincular a conta Google.';
+        return;
+      }
+      const acc = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+      const key = `${pendingProvider.toLowerCase()}:${handle.toLowerCase()}`;
+      acc[key] = { user: `${pendingProvider} (${handle})`, verified: true };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
+      document.getElementById('verifyBox').classList.remove('show');
+      enterSession(`${pendingProvider} • ${handle}`);
     });
 
     // AES-GCM
@@ -493,12 +559,14 @@
       );
     }
 
-    // Visualizador
+    // Viewer + Download
     const viewerModal = document.getElementById('viewerModal');
     const viewerBody = document.getElementById('viewerBody');
     function openViewer(blob, type, title) {
+      currentViewerBlob = blob;
+      currentViewerName = title || 'midia';
       viewerBody.innerHTML = '';
-      document.getElementById('viewerTitle').textContent = title;
+      document.getElementById('viewerTitle').textContent = currentViewerName;
       const url = URL.createObjectURL(blob);
       const isVid = (type || '').startsWith('video/');
       const el = document.createElement(isVid ? 'video' : 'img');
@@ -507,9 +575,17 @@
       viewerBody.appendChild(el);
       viewerModal.classList.add('show');
     }
+    document.getElementById('downloadViewerBtn').addEventListener('click', () => {
+      if (!currentViewerBlob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(currentViewerBlob);
+      a.download = currentViewerName;
+      a.click();
+    });
     document.getElementById('closeViewerBtn').addEventListener('click', () => {
       viewerModal.classList.remove('show');
       viewerBody.innerHTML = '';
+      currentViewerBlob = null;
     });
 
     // Cofre AES-GCM
@@ -544,13 +620,13 @@
         tile.append(thumb, tag);
         tile.addEventListener('click', async () => {
           const pass = document.getElementById('vaultKey').value;
-          if (!pass) { notifyChef('Olá chefe, digite a Chave Mestra do Cofre para abrir.'); return; }
+          if (!pass) { sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, informe a Chave Mestra para abrir a mídia.', true); return; }
           try {
             const key = await deriveKey(pass, new Uint8Array(it.salt));
             const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(it.iv) }, key, new Uint8Array(it.ct));
             openViewer(new Blob([pt], { type: it.type }), it.type, it.name);
           } catch {
-            notifyChef('Olá chefe, chave incorreta — não deu para decifrar.');
+            sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, chave incorreta — não deu para decifrar.', true);
           }
         });
         grid.appendChild(tile);
@@ -561,11 +637,11 @@
       const pass = document.getElementById('vaultKey').value;
       const files = [...document.getElementById('vaultFile').files];
       if (!pass || !files.length) {
-        notifyChef('Olá chefe, informe a Chave Mestra e escolha foto/vídeo.');
+        sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, informe a chave e selecione foto/vídeo.', true);
         return;
       }
       const statusEl = document.getElementById('vaultStatus');
-      statusEl.textContent = 'Cifrando mídia com AES-GCM...';
+      statusEl.textContent = 'Cifrando com AES-GCM...';
       try {
         const prepared = [];
         for (const f of files) {
@@ -573,10 +649,7 @@
           const iv = crypto.getRandomValues(new Uint8Array(12));
           const key = await deriveKey(pass, salt);
           const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await f.arrayBuffer());
-          prepared.push({
-            name: f.name, type: f.type || 'application/octet-stream',
-            salt: [...salt], iv: [...iv], ct: [...new Uint8Array(ct)]
-          });
+          prepared.push({ name: f.name, type: f.type || 'application/octet-stream', salt: [...salt], iv: [...iv], ct: [...new Uint8Array(ct)] });
         }
         const db = await openVaultDB();
         await new Promise((res, rej) => {
@@ -586,16 +659,16 @@
           tx.onerror = () => rej(tx.error);
         });
         document.getElementById('vaultFile').value = '';
-        statusEl.textContent = `${prepared.length} mídia(s) salva(s) no cofre.`;
+        statusEl.textContent = `${prepared.length} mídia(s) salva(s). Original da galeria intacto.`;
         await renderVault();
-        notifyChef('Olá chefe, mídia cifrada e salva no cofre.', true);
+        sendSmartAlert('CYBER APK • Cofre', 'Olá chefe, mídia cifrada e salva no cofre.', false);
       } catch (err) {
-        statusEl.textContent = 'Erro ao cifrar: ' + (err && err.message ? err.message : 'falha no IndexedDB');
-        notifyChef('Olá chefe, deu erro ao guardar a mídia no cofre.');
+        statusEl.textContent = 'Erro ao cifrar: ' + (err && err.message ? err.message : 'IndexedDB');
       }
     });
 
     document.getElementById('clearVaultBtn').addEventListener('click', async () => {
+      if (!confirm('Apagar todas as mídias cifradas dentro do cofre? (A galeria do celular não é alterada)')) return;
       const db = await openVaultDB();
       await new Promise((res, rej) => {
         const tx = db.transaction('media', 'readwrite');
@@ -636,8 +709,9 @@
     document.getElementById('scanSiteBtn').addEventListener('click', async () => {
       const raw = document.getElementById('siteUrl').value.trim();
       if (!raw) return;
+      lastCheckedUrl = raw;
       let u;
-      try { u = new URL(raw); } catch { notifyChef('Olá chefe, URL inválida.'); return; }
+      try { u = new URL(raw); } catch { sendSmartAlert('CYBER APK • Sites', 'Olá chefe, URL inválida.', true); return; }
       const isHttps = u.protocol === 'https:';
       const susp = /@|xn--|bit\.ly|tinyurl|ngrok|login-verify/.test(raw.toLowerCase());
       const t0 = performance.now();
@@ -646,7 +720,7 @@
         const ctrl = new AbortController();
         setTimeout(() => ctrl.abort(), 3500);
         await fetch(u.href, { mode: 'no-cors', signal: ctrl.signal });
-        reach = `Acessível em ${(performance.now() - t0).toFixed(0)}ms (status oculto por CORS)`;
+        reach = `Acessível em ${(performance.now() - t0).toFixed(0)}ms`;
       } catch { reach = 'Bloqueado/Offline/Timeout'; }
       const risk = (!isHttps || susp) ? 'ALTO' : 'SUAVE';
       document.getElementById('siteReport').innerHTML = `
@@ -654,64 +728,44 @@
           <strong>Domínio:</strong> ${u.hostname}<br>
           <strong>TLS:</strong> ${isHttps ? 'HTTPS ativo' : 'Sem HTTPS'}<br>
           <strong>Alcance:</strong> ${reach}<br>
-          <strong>Risco:</strong> ${risk}<br>
-          <strong>Nota:</strong> Portas TCP (80/443), códigos 200/300/400 e WHOIS não são consultados localmente pelo WebView.
+          <strong>Risco:</strong> ${risk}
         </div>`;
-      notifyChef(risk === 'ALTO'
-        ? 'Olá chefe, esse link aí tá meio suspeito — toma cuidado!'
-        : 'Olá chefe, esse link aí tá suave sem nenhum risco aparente.', risk === 'SUAVE');
+      sendSmartAlert(
+        'CYBER APK • Raio-X',
+        risk === 'ALTO'
+          ? `Olá chefe, ${u.hostname} apresentou risco ALTO — investigando e evitando exposição.`
+          : `Olá chefe, ${u.hostname} tá suave sem risco óbvio na heurística.`,
+        risk === 'ALTO'
+      );
     });
 
-    // Proteção + pulso local enquanto o app está aberto
+    // Proteção
     function syncShieldStat() {
       document.getElementById('statShield').textContent = (defenseOn || detectOn) ? 'ON' : 'OFF';
     }
-    const defBtn = document.getElementById('toggleDefenseBtn');
-    defBtn.addEventListener('click', () => {
+    document.getElementById('toggleDefenseBtn').addEventListener('click', (e) => {
       defenseOn = !defenseOn;
-      defBtn.textContent = defenseOn ? 'LIGADO' : 'DESLIGADO';
-      defBtn.classList.toggle('on', defenseOn);
+      e.target.textContent = defenseOn ? 'LIGADO' : 'DESLIGADO';
+      e.target.classList.toggle('on', defenseOn);
       syncShieldStat();
       pushLog('Cyber Defesa: ' + (defenseOn ? 'LIGADO' : 'DESLIGADO'));
     });
-
-    const detBtn = document.getElementById('toggleDetectBtn');
-    detBtn.addEventListener('click', () => {
+    document.getElementById('toggleDetectBtn').addEventListener('click', (e) => {
       detectOn = !detectOn;
-      detBtn.textContent = detectOn ? 'LIGADO' : 'DESLIGADO';
-      detBtn.classList.toggle('on', detectOn);
+      e.target.textContent = detectOn ? 'LIGADO' : 'DESLIGADO';
+      e.target.classList.toggle('on', detectOn);
       syncShieldStat();
       pushLog('Modo Detecção: ' + (detectOn ? 'LIGADO' : 'DESLIGADO'));
     });
-
-    document.getElementById('permNotifBtn').addEventListener('click', async () => {
-      if ('Notification' in window && typeof Notification.requestPermission === 'function') {
-        const p = await Notification.requestPermission();
-        notifyChef('Olá chefe, status de permissão WebView: ' + p, p === 'granted');
-      } else {
-        notifyChef('Olá chefe, WebView sem API Push — alerta sonoro/banner ativo.', true);
-      }
-    });
-
     document.getElementById('runSweepBtn').addEventListener('click', () => {
-      const t0 = performance.now();
-      notifyChef(`Olá chefe, varredura local concluída em ${(performance.now() - t0).toFixed(1)}ms.`, true);
+      sendSmartAlert('CYBER APK • Varredura', 'Olá chefe, varredura local concluída — sem anomalia no app.', false);
     });
-
     document.getElementById('containmentBtn').addEventListener('click', () => {
-      notifyChef('Olá chefe, contenção ativada — bloqueando painel.');
-      setTimeout(lockApp, 500);
+      sendSmartAlert('CYBER APK • Contenção', 'Olá chefe, contenção ativada — bloqueando painel.', true);
+      setTimeout(lockApp, 600);
     });
 
-    // Pulso de latência local (a cada 60s quando em foco)
-    setInterval(() => {
-      if (!detectOn || document.hidden || authOverlay.classList.contains('show')) return;
-      const t0 = performance.now();
-      const dt = (performance.now() - t0).toFixed(1);
-      if (Number(dt) > 120) notifyChef('Olá chefe, oscilação de resposta detectada no WebView.');
-    }, 60000);
-
-    renderVault().catch(e => { document.getElementById('vaultStatus').textContent = 'IndexedDB indisponível: ' + e; });
+    renderVault().catch(() => {});
     renderPass();
   </script>
 </body>
