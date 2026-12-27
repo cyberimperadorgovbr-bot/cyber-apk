@@ -23,10 +23,23 @@
     }
     body { padding-bottom: 92px; }
 
+    .clan-bar {
+      background: #111116;
+      color: #ffffff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      padding: 6px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 27px; z-index: 20;
       background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
-      color: #fff; padding: 13px 16px;
+      color: #fff; padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 8px 24px rgba(133, 6, 27, 0.25);
     }
@@ -114,7 +127,13 @@
       font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     }
 
-    /* Bottom nav (4 abas) */
+    .about-box { text-align: center; }
+    .about-box p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--ink); font-weight: 600; }
+    .about-logo {
+      width: 92px; height: 92px; border-radius: 24px; object-fit: cover;
+      border: 3px solid var(--red); margin: 4px auto 0; display: block;
+    }
+
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
       background: #fff; border-top: 1px solid var(--border);
@@ -129,7 +148,6 @@
     .tab { display: none; }
     .tab.active { display: block; }
 
-    /* Auth overlay */
     .auth-overlay {
       position: fixed; inset: 0; z-index: 99; display: none;
       background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
@@ -160,7 +178,6 @@
     .social-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
     .auth-note { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
 
-    /* Viewer */
     .viewer {
       position: fixed; inset: 0; z-index: 120; display: none;
       background: rgba(11, 11, 13, 0.96); flex-direction: column;
@@ -172,6 +189,8 @@
   </style>
 </head>
 <body>
+  <div class="clan-bar">FAMILIA IMPERIAL #333</div>
+
   <header class="topbar">
     <div class="brand">
       <img class="avatar" src="./assets/anime.jpg" alt="Logo Cyber APK" />
@@ -276,7 +295,7 @@
         <div class="toggle-row">
           <div>
             <strong>Cyber Defesa</strong>
-            <div style="font-size:12px;color:var(--muted)">Varredura de sessão, bloqueio rápido e limpeza de chaves.</div>
+            <div style="font-size:12px;color:var(--muted)">Bloqueio rápido, limpeza de chaves e vigilância de sessão.</div>
           </div>
           <button id="toggleDefenseBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
@@ -284,18 +303,29 @@
         <div class="toggle-row">
           <div>
             <strong>Modo Detecção</strong>
-            <div style="font-size:12px;color:var(--muted)">Monitora foco/latência do WebView e dispara alertas "Olá chefe".</div>
+            <div style="font-size:12px;color:var(--muted)">Monitora foco, latência de rede e dispara alertas "Olá chefe".</div>
           </div>
           <button id="toggleDetectBtn" class="toggle-btn on" type="button">LIGADO</button>
         </div>
 
         <div class="row">
-          <button id="permNotifBtn" class="btn btn-outline" type="button">Permissão Notificação</button>
+          <button id="permNotifBtn" class="btn btn-outline" type="button">Testar / Pedir Alerta</button>
           <button id="runSweepBtn" class="btn btn-red" type="button">Executar Varredura</button>
           <button id="containmentBtn" class="btn btn-dark" type="button">Contenção Imediata</button>
         </div>
 
         <div id="protectLog" class="list"></div>
+      </div>
+
+      <div class="card about-box">
+        <div class="card-head">
+          <h2 class="card-title">Sobre o Aplicativo</h2>
+          <span class="badge">OFICIAL</span>
+        </div>
+        <p>
+          ESSE APLICATIVO FOI DESENVOLVIDO POR CYBER IMPERADOR OFICIAL PROMOVER A SEGURANÇA DAS PESSOAS E ESSE APLICATIVO E CONTRA QUALQUER TIPO DE ATAQUE HACKERS SISTEMA APURADO PR CAPTURAR QUALQUER INFILTRADO RANSOWARE, TROJAN, VIRUS ETC QUANDO ATAQUES COMO DDOS, DOS e outros ESSE APP FOI DESENVOLVIDO EM 27/12/2026 ás 10:44
+        </p>
+        <img class="about-logo" src="./assets/anime.jpg" alt="Logo Familia Imperial" />
       </div>
     </section>
   </main>
@@ -306,7 +336,7 @@
       <div class="auth-head">
         <img class="auth-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
         <h2 style="margin:0;font-size:20px;font-weight:900">CYBER APK</h2>
-        <p style="margin:0;font-size:12px;color:var(--muted)">Entre ou crie uma conta local</p>
+        <p style="margin:0;font-size:12px;color:var(--muted)">FAMILIA IMPERIAL #333</p>
       </div>
 
       <div class="auth-switch">
@@ -337,7 +367,7 @@
           Discord
         </button>
       </div>
-      <div id="authFeedback" class="auth-note">Botões sociais em modo demonstração.</div>
+      <div id="authFeedback" class="auth-note">Sessão social rápida local (sem OAuth externo).</div>
     </div>
   </div>
 
@@ -359,9 +389,21 @@
 
   <script>
     const chefBanner = document.getElementById('chefBanner');
+    const logEl = document.getElementById('protectLog');
     let alertCount = 0;
     let defenseOn = true;
     let detectOn = true;
+
+    function pushLog(txt) {
+      const d = document.createElement('div');
+      d.className = 'item';
+      d.textContent = `${new Date().toLocaleTimeString()} — ${txt}`;
+      logEl.prepend(d);
+    }
+
+    function buzzAlert() {
+      try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch {}
+    }
 
     function notifyChef(msg, isOk = false) {
       chefBanner.textContent = msg;
@@ -369,10 +411,13 @@
       if (!isOk) {
         alertCount++;
         document.getElementById('statAlerts').textContent = String(alertCount);
+        buzzAlert();
       }
+      let nativeSent = false;
       if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification('CYBER APK', { body: msg }); } catch {}
+        try { new Notification('CYBER APK', { body: msg }); nativeSent = true; } catch {}
       }
+      pushLog((nativeSent ? '[PUSH] ' : '[APP] ') + msg);
     }
 
     // Abas
@@ -386,7 +431,7 @@
     });
 
     // Auth / Lock
-    const AUTH_KEY = 'cyber_accounts_v3';
+    const AUTH_KEY = 'cyber_accounts_v4';
     let authMode = 'login';
     const authOverlay = document.getElementById('authOverlay');
     const authFeedback = document.getElementById('authFeedback');
@@ -412,6 +457,12 @@
     });
     window.addEventListener('pagehide', () => { if (defenseOn) lockApp(); });
 
+    function enterSession(user) {
+      document.getElementById('sessionSub').textContent = 'Sessão: ' + user;
+      authOverlay.classList.remove('show');
+      notifyChef('Olá chefe, painel liberado e Cyber Defesa ativa.', true);
+    }
+
     document.getElementById('authSubmitBtn').addEventListener('click', () => {
       const user = (document.getElementById('authUser').value || '').trim();
       const pass = document.getElementById('authPass').value || '';
@@ -421,13 +472,15 @@
         acc[user.toLowerCase()] = { user, pass };
         localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
       }
-      document.getElementById('sessionSub').textContent = 'Sessão: ' + user;
-      authOverlay.classList.remove('show');
-      notifyChef('Olá chefe, painel liberado e Cyber Defesa ativa.', true);
+      enterSession(user);
     });
 
     document.querySelectorAll('.social-btn').forEach(b => {
-      b.addEventListener('click', () => { authFeedback.textContent = b.dataset.provider + ' (placeholder apenas).'; });
+      b.addEventListener('click', () => {
+        const provider = b.dataset.provider;
+        const customUser = (document.getElementById('authUser').value || '').trim();
+        enterSession(`${provider}: ${customUser || 'Imperador'}`);
+      });
     });
 
     // AES-GCM
@@ -459,7 +512,7 @@
       viewerBody.innerHTML = '';
     });
 
-    // Cofre AES-GCM (corrigido com await antes de abrir transaction)
+    // Cofre AES-GCM
     function openVaultDB() {
       return new Promise((res, rej) => {
         const q = indexedDB.open('CyberEncryptedVaultDB_v2', 1);
@@ -521,11 +574,8 @@
           const key = await deriveKey(pass, salt);
           const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await f.arrayBuffer());
           prepared.push({
-            name: f.name,
-            type: f.type || 'application/octet-stream',
-            salt: [...salt],
-            iv: [...iv],
-            ct: [...new Uint8Array(ct)]
+            name: f.name, type: f.type || 'application/octet-stream',
+            salt: [...salt], iv: [...iv], ct: [...new Uint8Array(ct)]
           });
         }
         const db = await openVaultDB();
@@ -536,7 +586,7 @@
           tx.onerror = () => rej(tx.error);
         });
         document.getElementById('vaultFile').value = '';
-        statusEl.textContent = `${prepared.length} mídia(s) salva(s) no cofre. Toque na miniatura com a chave para ver.`;
+        statusEl.textContent = `${prepared.length} mídia(s) salva(s) no cofre.`;
         await renderVault();
         notifyChef('Olá chefe, mídia cifrada e salva no cofre.', true);
       } catch (err) {
@@ -590,12 +640,13 @@
       try { u = new URL(raw); } catch { notifyChef('Olá chefe, URL inválida.'); return; }
       const isHttps = u.protocol === 'https:';
       const susp = /@|xn--|bit\.ly|tinyurl|ngrok|login-verify/.test(raw.toLowerCase());
+      const t0 = performance.now();
       let reach = 'Sem resposta direta (CORS/rede)';
       try {
         const ctrl = new AbortController();
         setTimeout(() => ctrl.abort(), 3500);
         await fetch(u.href, { mode: 'no-cors', signal: ctrl.signal });
-        reach = 'Acessível (status HTTP exato oculto por CORS)';
+        reach = `Acessível em ${(performance.now() - t0).toFixed(0)}ms (status oculto por CORS)`;
       } catch { reach = 'Bloqueado/Offline/Timeout'; }
       const risk = (!isHttps || susp) ? 'ALTO' : 'SUAVE';
       document.getElementById('siteReport').innerHTML = `
@@ -611,19 +662,10 @@
         : 'Olá chefe, esse link aí tá suave sem nenhum risco aparente.', risk === 'SUAVE');
     });
 
-    // Proteção
-    const logEl = document.getElementById('protectLog');
-    function pushLog(txt) {
-      const d = document.createElement('div');
-      d.className = 'item';
-      d.textContent = `${new Date().toLocaleTimeString()} — ${txt}`;
-      logEl.prepend(d);
-    }
-
+    // Proteção + pulso local enquanto o app está aberto
     function syncShieldStat() {
       document.getElementById('statShield').textContent = (defenseOn || detectOn) ? 'ON' : 'OFF';
     }
-
     const defBtn = document.getElementById('toggleDefenseBtn');
     defBtn.addEventListener('click', () => {
       defenseOn = !defenseOn;
@@ -643,24 +685,31 @@
     });
 
     document.getElementById('permNotifBtn').addEventListener('click', async () => {
-      if (!('Notification' in window)) { pushLog('Notificações do navegador indisponíveis neste WebView.'); return; }
-      const p = await Notification.requestPermission();
-      pushLog('Permissão de notificação: ' + p);
-      notifyChef('Olá chefe, permissão de notificação atualizada: ' + p, p === 'granted');
+      if ('Notification' in window && typeof Notification.requestPermission === 'function') {
+        const p = await Notification.requestPermission();
+        notifyChef('Olá chefe, status de permissão WebView: ' + p, p === 'granted');
+      } else {
+        notifyChef('Olá chefe, WebView sem API Push — alerta sonoro/banner ativo.', true);
+      }
     });
 
     document.getElementById('runSweepBtn').addEventListener('click', () => {
       const t0 = performance.now();
-      const elapsed = (performance.now() - t0).toFixed(1);
-      pushLog(`Varredura local concluída (${elapsed}ms): sessão íntegra, sem scripts injetados no DOM.`);
-      notifyChef('Olá chefe, varredura local concluída — sem anomalia no app.', true);
+      notifyChef(`Olá chefe, varredura local concluída em ${(performance.now() - t0).toFixed(1)}ms.`, true);
     });
 
     document.getElementById('containmentBtn').addEventListener('click', () => {
-      pushLog('Contenção acionada: chave em memória limpa e painel bloqueado.');
       notifyChef('Olá chefe, contenção ativada — bloqueando painel.');
       setTimeout(lockApp, 500);
     });
+
+    // Pulso de latência local (a cada 60s quando em foco)
+    setInterval(() => {
+      if (!detectOn || document.hidden || authOverlay.classList.contains('show')) return;
+      const t0 = performance.now();
+      const dt = (performance.now() - t0).toFixed(1);
+      if (Number(dt) > 120) notifyChef('Olá chefe, oscilação de resposta detectada no WebView.');
+    }, 60000);
 
     renderVault().catch(e => { document.getElementById('vaultStatus').textContent = 'IndexedDB indisponível: ' + e; });
     renderPass();

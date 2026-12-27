@@ -36,6 +36,21 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
+      - name: Ensure POST_NOTIFICATIONS permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          txt = manifest.read_text(encoding="utf-8")
+          perm = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+          if perm not in txt:
+              txt = txt.replace("<manifest ", "<manifest ", 1)
+              idx = txt.find(">")
+              txt = txt[:idx+1] + "\n    " + perm + txt[idx+1:]
+              manifest.write_text(txt, encoding="utf-8")
+          print("AndroidManifest updated")
+          PY
+
       - name: Apply anime.jpg as Android launcher icon
         run: |
           python3 - <<'PY'
