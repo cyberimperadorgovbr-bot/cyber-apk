@@ -26,10 +26,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Accept Android SDK licenses
-        run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-
       - name: Install dependencies & sync Capacitor
         run: |
           npm ci --no-audit --no-fund
@@ -40,15 +36,18 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           manifest = Path("android/app/src/main/AndroidManifest.xml")
+          if not manifest.exists():
+              raise SystemExit("AndroidManifest.xml not found")
           txt = manifest.read_text(encoding="utf-8")
           perm = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
-          if perm not in txt:
-              txt = txt.replace("<manifest ", "<manifest ", 1)
-              idx = txt.find(">")
-              txt = txt[:idx+1] + "\n    " + perm + txt[idx+1:]
+          if "android.permission.POST_NOTIFICATIONS" not in txt:
+              txt, n = re.subn(r'(<manifest\b[^>]*>)', r'\1\n    ' + perm, txt, count=1)
+              if n == 0:
+                  raise SystemExit("Could not patch <manifest> tag")
               manifest.write_text(txt, encoding="utf-8")
-          print("AndroidManifest updated")
+          print("AndroidManifest OK")
           PY
 
       - name: Apply anime.jpg as Android launcher icon
