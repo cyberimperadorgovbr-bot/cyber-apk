@@ -15,7 +15,6 @@
       --red-soft: #fdecef;
       --border: #e3e3e8;
       --ok: #0f766e;
-      --warn: #b45309;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -26,7 +25,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overflow-x: hidden;
     }
-    body { padding-bottom: 84px; }
+    body { padding-bottom: 86px; }
 
     /* Top bar */
     .topbar {
@@ -35,7 +34,7 @@
       z-index: 20;
       background: var(--red);
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,14 +65,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .kill-btn.armed {
-      background: var(--red-dark);
-      color: #ffffff;
-    }
+    .kill-btn.armed { background: var(--red-dark); color: #ffffff; }
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
 
-    /* KPI / status strip inspired by reference cards */
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -94,9 +89,10 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 15px;
       margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(17, 17, 20, 0.04);
     }
     .card-head {
       display: flex;
@@ -155,13 +151,31 @@
       gap: 8px;
       margin-top: 10px;
     }
-    .media-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 10px;
+    .media-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
       background: #111114;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+    .media-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-tag {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(17, 17, 20, 0.78);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
     }
 
     /* Bottom nav */
@@ -185,36 +199,122 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    .nav button.active {
-      background: var(--red-soft);
-      color: var(--red);
-    }
-
+    .nav button.active { background: var(--red-soft); color: var(--red); }
     .tab { display: none; }
     .tab.active { display: block; }
 
-    /* Lock overlay */
-    .lock-overlay {
+    /* Auth / Lock overlay (red & white + anime.jpg) */
+    .auth-overlay {
       position: fixed;
       inset: 0;
+      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+      z-index: 99;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .auth-overlay.show { display: flex; }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .auth-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .auth-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 3px solid var(--red);
+      background: #111114;
+    }
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .auth-switch button {
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-switch button.active {
       background: var(--red);
       color: #ffffff;
-      z-index: 99;
+    }
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .social-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Media viewer modal */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 13, 0.96);
+      z-index: 120;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      text-align: center;
+      padding: 16px;
       gap: 14px;
     }
-    .lock-overlay.show { display: flex; }
-    .lock-overlay img {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
-      object-fit: cover;
-      border: 3px solid #ffffff;
+    .viewer.show { display: flex; }
+    .viewer img, .viewer video {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      background: #000000;
+    }
+    .viewer-bar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      gap: 10px;
     }
   </style>
 </head>
@@ -224,10 +324,10 @@
       <img class="avatar" src="./assets/anime.jpg" alt="Logo Cyber APK" />
       <div>
         <div class="brand-title">CYBER APK</div>
-        <div class="brand-sub">Cofre • E2EE • Escudo Local</div>
+        <div class="brand-sub" id="sessionSub">Sessão: Imperador</div>
       </div>
     </div>
-    <button id="killBtn" class="kill-btn" type="button">ESCUDO: ON</button>
+    <button id="killBtn" class="kill-btn" type="button">BLOQUEAR</button>
   </header>
 
   <main class="container">
@@ -246,15 +346,15 @@
       </div>
     </div>
 
-    <!-- ABA 1: COFRE SEPARADO (FOTOS/VIDEOS) -->
+    <!-- ABA 1: COFRE SEPARADO -->
     <section id="tab-vault" class="tab active">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Cofre de Mídia (Separado da Criptografia)</h2>
-          <span class="badge ok">ISOLADO</span>
+          <h2 class="card-title">Cofre de Mídia (Separado)</h2>
+          <span class="badge ok">CLIQUE P/ VER</span>
         </div>
         <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">
-          Guarda fotos e vídeos em armazenamento local separado (IndexedDB próprio do cofre), sem misturar com o módulo AES-GCM de texto.
+          Fotos e vídeos ficam isolados no IndexedDB do cofre. Toque em qualquer item para abrir em tela cheia.
         </p>
         <input id="vaultFile" type="file" accept="image/*,video/*" multiple />
         <div class="row">
@@ -265,11 +365,11 @@
       </div>
     </section>
 
-    <!-- ABA 2: CRIPTOGRAFIA (AES-GCM) -->
+    <!-- ABA 2: CRIPTOGRAFIA AES-GCM + VISUALIZADOR -->
     <section id="tab-crypto" class="tab">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Módulo de Criptografia AES-GCM</h2>
+          <h2 class="card-title">Criptografia AES-GCM</h2>
           <span class="badge">WEBCRYPTO</span>
         </div>
         <label for="passphrase">Chave / Senha Local</label>
@@ -282,6 +382,20 @@
         </div>
         <label for="cipherOut">Resultado</label>
         <textarea id="cipherOut" readonly placeholder="Saída criptografada ou texto limpo..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Mídia Cifrada / Prévia Interativa</h2>
+          <span class="badge ok">FOTO & VÍDEO</span>
+        </div>
+        <input id="cryptoMediaFile" type="file" accept="image/*,video/*" />
+        <div class="row">
+          <button id="encryptMediaBtn" class="btn btn-red" type="button">Cifrar Mídia</button>
+          <button id="decryptMediaBtn" class="btn btn-dark" type="button">Decifrar & Abrir</button>
+        </div>
+        <div id="cryptoMediaStatus" class="item" style="margin-top:10px">Nenhuma mídia cifrada nesta sessão.</div>
+        <div id="cryptoMediaPreview" class="media-grid"></div>
       </div>
     </section>
 
@@ -319,24 +433,49 @@
         <div id="linkResult" class="item" style="margin-top:10px">Nenhum link analisado ainda.</div>
         <div id="linkHistory" class="list"></div>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Comportamento ao Bloquear / Desligar Tela</h2>
-          <span class="badge ok">KILL-SWITCH</span>
-        </div>
-        <p style="margin:0;font-size:13px;color:var(--muted)">
-          Quando o app perde foco ou o escudo é alternado, a tela de bloqueio ativa automaticamente e limpa a chave em memória.
-        </p>
-      </div>
     </section>
   </main>
 
-  <div id="lockOverlay" class="lock-overlay">
-    <img src="./assets/anime.jpg" alt="Escudo Ativo" />
-    <h2 style="margin:0">ESCUDO ATIVO</h2>
-    <p style="margin:0;max-width:320px;opacity:0.95">Sessão protegida e chave em memória limpa. Toque abaixo para retomar.</p>
-    <button id="unlockBtn" class="kill-btn" type="button">DESBLOQUEAR PAINEL</button>
+  <!-- TELA DE LOGIN / CRIAR CONTA (aparece sempre que sair/bloquear) -->
+  <div id="authOverlay" class="auth-overlay show">
+    <div class="auth-card">
+      <div class="auth-head">
+        <img class="auth-logo" src="./assets/anime.jpg" alt="Logo Cyber APK" />
+        <h2 style="margin:0;font-size:20px;font-weight:800">CYBER APK</h2>
+        <p style="margin:0;font-size:12px;color:var(--muted)">Entre ou crie uma conta local para desbloquear</p>
+      </div>
+
+      <div class="auth-switch">
+        <button id="modeLoginBtn" class="active" type="button">Entrar</button>
+        <button id="modeSignupBtn" type="button">Criar Conta</button>
+      </div>
+
+      <label for="authUser">Usuário ou E-mail</label>
+      <input id="authUser" type="text" placeholder="Ex: imperador@local" />
+
+      <label for="authPass">Senha</label>
+      <input id="authPass" type="password" placeholder="Digite sua senha" />
+
+      <div class="row">
+        <button id="authSubmitBtn" class="btn btn-red" style="width:100%" type="button">Entrar no Painel</button>
+      </div>
+
+      <div class="social-row">
+        <button class="social-btn" data-provider="Google" type="button">Google</button>
+        <button class="social-btn" data-provider="GitHub" type="button">GitHub</button>
+        <button class="social-btn" data-provider="Discord" type="button">Discord</button>
+      </div>
+      <div id="authFeedback" class="auth-note">Login social em modo demonstração (não utilizado no núcleo).</div>
+    </div>
+  </div>
+
+  <!-- VISUALIZADOR DE FOTO / VÍDEO -->
+  <div id="viewerModal" class="viewer">
+    <div class="viewer-bar">
+      <strong id="viewerTitle">Mídia</strong>
+      <button id="closeViewerBtn" class="kill-btn" type="button">FECHAR</button>
+    </div>
+    <div id="viewerBody"></div>
   </div>
 
   <nav class="nav">
@@ -357,34 +496,84 @@
       });
     });
 
-    // Escudo / Kill-switch
-    let shieldOn = true;
-    const killBtn = document.getElementById('killBtn');
-    const lockOverlay = document.getElementById('lockOverlay');
-    const statShield = document.getElementById('statShield');
+    // Auth / Lock sempre ao sair ou bloquear
+    const AUTH_KEY = 'cyber_accounts_v1';
+    let authMode = 'login';
+    const authOverlay = document.getElementById('authOverlay');
+    const authFeedback = document.getElementById('authFeedback');
+    const sessionSub = document.getElementById('sessionSub');
 
-    function engageLock() {
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('modeLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('modeSignupBtn').classList.toggle('active', mode === 'signup');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Entrar no Painel' : 'Criar Conta Local';
+    }
+    document.getElementById('modeLoginBtn').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('modeSignupBtn').addEventListener('click', () => setAuthMode('signup'));
+
+    function lockApp() {
       document.getElementById('passphrase').value = '';
-      if (shieldOn) lockOverlay.classList.add('show');
+      document.getElementById('authPass').value = '';
+      authOverlay.classList.add('show');
     }
 
-    killBtn.addEventListener('click', () => {
-      shieldOn = !shieldOn;
-      killBtn.textContent = shieldOn ? 'ESCUDO: ON' : 'ESCUDO: OFF';
-      killBtn.classList.toggle('armed', !shieldOn);
-      statShield.textContent = shieldOn ? 'ATIVO' : 'OFF';
-      if (shieldOn) engageLock();
-    });
-
-    document.getElementById('unlockBtn').addEventListener('click', () => {
-      lockOverlay.classList.remove('show');
-    });
-
+    document.getElementById('killBtn').addEventListener('click', lockApp);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && shieldOn) engageLock();
+      if (document.hidden) lockApp();
+    });
+    window.addEventListener('pagehide', lockApp);
+
+    document.getElementById('authSubmitBtn').addEventListener('click', () => {
+      const user = (document.getElementById('authUser').value || '').trim();
+      const pass = document.getElementById('authPass').value || '';
+      if (!user || !pass) {
+        authFeedback.textContent = 'Preencha usuário/e-mail e senha.';
+        return;
+      }
+      const accounts = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+      if (authMode === 'signup') {
+        accounts[user.toLowerCase()] = { user, pass };
+        localStorage.setItem(AUTH_KEY, JSON.stringify(accounts));
+        authFeedback.textContent = 'Conta criada localmente. Entrando...';
+      }
+      sessionSub.textContent = 'Sessão: ' + user;
+      authOverlay.classList.remove('show');
     });
 
-    // Cofre separado (IndexedDB próprio)
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const provider = btn.dataset.provider;
+        authFeedback.textContent = provider + ' (placeholder apenas — sem conexão externa).';
+      });
+    });
+
+    // Visualizador modal
+    const viewerModal = document.getElementById('viewerModal');
+    const viewerBody = document.getElementById('viewerBody');
+    const viewerTitle = document.getElementById('viewerTitle');
+
+    function openViewer(blob, type, title) {
+      viewerBody.innerHTML = '';
+      viewerTitle.textContent = title || 'Mídia';
+      const url = URL.createObjectURL(blob);
+      if ((type || '').startsWith('video/')) {
+        const v = document.createElement('video');
+        v.src = url; v.controls = true; v.autoplay = true; v.playsInline = true;
+        viewerBody.appendChild(v);
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        viewerBody.appendChild(img);
+      }
+      viewerModal.classList.add('show');
+    }
+    document.getElementById('closeViewerBtn').addEventListener('click', () => {
+      viewerModal.classList.remove('show');
+      viewerBody.innerHTML = '';
+    });
+
+    // Cofre separado (IndexedDB)
     function openVaultDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open('CyberSeparateVaultDB', 1);
@@ -405,16 +594,20 @@
       const grid = document.getElementById('vaultGrid');
       grid.innerHTML = '';
       for (const it of items) {
+        const tile = document.createElement('div');
+        tile.className = 'media-tile';
         const url = URL.createObjectURL(it.blob);
-        if (it.type.startsWith('video/')) {
-          const v = document.createElement('video');
-          v.src = url; v.controls = true; v.className = 'media-thumb';
-          grid.appendChild(v);
-        } else {
-          const img = document.createElement('img');
-          img.src = url; img.className = 'media-thumb';
-          grid.appendChild(img);
-        }
+        const isVid = (it.type || '').startsWith('video/');
+        const el = document.createElement(isVid ? 'video' : 'img');
+        el.src = url;
+        el.className = 'media-thumb';
+        if (isVid) el.muted = true;
+        const tag = document.createElement('span');
+        tag.className = 'media-tag';
+        tag.textContent = isVid ? 'VÍDEO' : 'FOTO';
+        tile.append(el, tag);
+        tile.addEventListener('click', () => openViewer(it.blob, it.type, it.name));
+        grid.appendChild(tile);
       }
     }
 
@@ -434,7 +627,7 @@
       tx.oncomplete = renderVault;
     });
 
-    // AES-GCM WebCrypto
+    // AES-GCM WebCrypto (texto + mídia)
     async function deriveKey(pass, salt) {
       const enc = new TextEncoder();
       const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
@@ -446,7 +639,6 @@
         ['encrypt', 'decrypt']
       );
     }
-
     function toB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
     function fromB64(str) { return Uint8Array.from(atob(str), c => c.charCodeAt(0)); }
 
@@ -471,7 +663,46 @@
         const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(p.iv) }, key, fromB64(p.ct));
         document.getElementById('cipherOut').value = new TextDecoder().decode(pt);
       } catch {
-        alert('Falha ao decifrar (chave ou JSON inválido).');
+        alert('Falha ao decifrar.');
+      }
+    });
+
+    let lastEncryptedMedia = null;
+    document.getElementById('encryptMediaBtn').addEventListener('click', async () => {
+      const pass = document.getElementById('passphrase').value;
+      const file = document.getElementById('cryptoMediaFile').files[0];
+      if (!pass || !file) return alert('Informe a chave local e escolha foto/vídeo.');
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(pass, salt);
+      const bytes = await file.arrayBuffer();
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+      lastEncryptedMedia = { name: file.name, type: file.type || 'application/octet-stream', salt, iv, ct };
+      document.getElementById('cryptoMediaStatus').textContent = `Cifrado: ${file.name} (${(ct.byteLength / 1024).toFixed(1)} KB)`;
+    });
+
+    document.getElementById('decryptMediaBtn').addEventListener('click', async () => {
+      const pass = document.getElementById('passphrase').value;
+      if (!pass || !lastEncryptedMedia) return alert('Informe a chave e cifre uma mídia primeiro.');
+      try {
+        const key = await deriveKey(pass, lastEncryptedMedia.salt);
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: lastEncryptedMedia.iv }, key, lastEncryptedMedia.ct);
+        const blob = new Blob([pt], { type: lastEncryptedMedia.type });
+        const preview = document.getElementById('cryptoMediaPreview');
+        preview.innerHTML = '';
+        const tile = document.createElement('div');
+        tile.className = 'media-tile';
+        const isVid = lastEncryptedMedia.type.startsWith('video/');
+        const el = document.createElement(isVid ? 'video' : 'img');
+        el.src = URL.createObjectURL(blob);
+        el.className = 'media-thumb';
+        if (isVid) el.muted = true;
+        tile.appendChild(el);
+        tile.addEventListener('click', () => openViewer(blob, lastEncryptedMedia.type, lastEncryptedMedia.name));
+        preview.appendChild(tile);
+        openViewer(blob, lastEncryptedMedia.type, lastEncryptedMedia.name);
+      } catch {
+        alert('Chave incorreta para decifrar a mídia.');
       }
     });
 
@@ -479,8 +710,7 @@
     const CHAT_KEY = 'cyber_private_chats_v1';
     function renderChats() {
       const arr = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
-      const box = document.getElementById('chatList');
-      box.innerHTML = arr.map(c => `<div class="item"><strong>${c.alias}</strong><br>${c.msg}</div>`).join('');
+      document.getElementById('chatList').innerHTML = arr.map(c => `<div class="item"><strong>${c.alias}</strong><br>${c.msg}</div>`).join('');
     }
     document.getElementById('addChatBtn').addEventListener('click', () => {
       const alias = (document.getElementById('chatAlias').value || 'Privado').trim();
@@ -497,7 +727,7 @@
       renderChats();
     });
 
-    // Radar de links suspeitos
+    // Radar de links
     const LINK_KEY = 'cyber_link_alerts_v1';
     function renderLinks() {
       const arr = JSON.parse(localStorage.getItem(LINK_KEY) || '[]');
@@ -516,8 +746,7 @@
         risk = 'MÉDIO';
         reason = 'Parâmetro ou extensão sensível.';
       }
-      const res = document.getElementById('linkResult');
-      res.textContent = `Risco ${risk}: ${reason}`;
+      document.getElementById('linkResult').textContent = `Risco ${risk}: ${reason}`;
       const arr = JSON.parse(localStorage.getItem(LINK_KEY) || '[]');
       arr.unshift({ url, risk, reason });
       localStorage.setItem(LINK_KEY, JSON.stringify(arr.slice(0, 40)));
